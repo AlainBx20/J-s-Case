@@ -2,6 +2,103 @@
   text-align: center;
 }
 
+/* Global modern baseline */
+:root {
+  --text: #e7ebf0;
+  --muted: #a6adbb;
+  --accent: #86b6ff;
+  --accent-strong: #3b82f6;
+  --border: rgba(255,255,255,0.12);
+  --success: #22c55e;
+  --error: #ef4444;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+  letter-spacing: 0.2px;
+  position: relative;
+  background: #000;
+}
+
+/* Static image background */
+body:before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  /* Use cover to fill the viewport without stretching (may crop to preserve aspect) */
+  background: url('/public/Room1.png') center center / cover no-repeat fixed;
+  filter: none;
+  pointer-events: none;
+}
+
+/* When Room 2 is solved, switch to Room3 background */
+body.room3:before {
+  background: url('/public/Room3.png') center center / cover no-repeat fixed;
+}
+
+/* Hidden Room gradient background */
+body.room5:before {
+  background: radial-gradient(1200px 800px at 50% 10%, #0f1220, #05070c) fixed;
+}
+
+/* Room3 theme: force light text for readability */
+body.room3,
+body.room3 .MainContent,
+body.room3 .Card,
+body.room3 .TopNav a,
+body.room3 .Hint,
+body.room3 .Error,
+body.room3 .Success,
+body.room3 .NarrativeBlock p,
+body.room3 h1,
+body.room3 h2,
+body.room3 h3,
+body.room3 h4,
+body.room3 p,
+body.room3 label {
+  color: #ffffff;
+}
+body.room3 .PuzzleNote input::placeholder { color: rgba(255,255,255,0.85); }
+body.room3 .PuzzleNote input { color: #ffffff; }
+/* Ensure Home labels are bright white in Room3 theme */
+body.room3 .Home h1,
+body.room3 .Home p {
+  color: #ffffff !important;
+}
+
+/* Subtle moving shadow overlay to give life to the background */
+body:after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 800px at 10% 40%, rgba(0,0,0,0.25), transparent 60%),
+    radial-gradient(900px 700px at 90% 60%, rgba(0,0,0,0.18), transparent 60%);
+  mix-blend-mode: multiply;
+  animation: bg-shadow-sway 24s ease-in-out infinite alternate;
+}
+
+@keyframes bg-shadow-sway {
+  0% { transform: translate3d(-2%, 0, 0) scale(1.02); opacity: 0.9; }
+  50% { transform: translate3d(2%, 0.5%, 0) scale(1.02); opacity: 1; }
+  100% { transform: translate3d(-2%, 0, 0) scale(1.02); opacity: 0.9; }
+}
+
+@keyframes bg-pan-x {
+  0% { transform: translate3d(-3%, 0, 0); }
+  50% { transform: translate3d(3%, 0, 0); }
+  100% { transform: translate3d(-3%, 0, 0); }
+}
+
 .App-logo {
   height: 40vmin;
   pointer-events: none;
@@ -36,3 +133,192 @@
     transform: rotate(360deg);
   }
 }
+
+/* Escape room layout */
+.TopNav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.36);
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  z-index: 10;
+}
+
+.App { position: relative; z-index: 1; }
+.ContentWithSidebar { position: relative; z-index: 1; }
+.MainContent { position: relative; z-index: 1; }
+
+.TopNav a {
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 12px;
+  transition: opacity 160ms ease, color 160ms ease;
+}
+
+.ContentWithSidebar {
+  min-height: calc(100vh - 54px);
+}
+
+/* Sidebar removed */
+
+.MainContent {
+  color: var(--text);
+  padding: 48px 24px;
+  text-align: center;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.MainContent:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(0,0,0,0.45);
+}
+
+/* Inventory removed */
+.PrimaryButton {
+  display: inline-block;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(59,130,246,0.28), rgba(37,99,235,0.28));
+  color: #f7faff;
+  border-radius: 6px;
+  text-decoration: none;
+  border: 1px solid rgba(106,169,255,0.25);
+  box-shadow: 0 8px 24px rgba(37,99,235,0.28), 0 0 0 1px rgba(255,255,255,0.04) inset;
+  backdrop-filter: blur(8px);
+  transition: transform 120ms ease, filter 120ms ease, box-shadow 200ms ease;
+}
+
+.PuzzleNote input { margin-right: 8px; padding: 6px 8px; }
+.PuzzleNote .Success { color: var(--success); }
+.PuzzleNote .Error { color: var(--error); }
+/* Keyword Gate styles */
+.PuzzleNote { margin-top: 12px; }
+.PuzzleNote h4 { margin: 0 0 8px 0; letter-spacing: 0.4px; }
+.PuzzleNote form { display: inline-flex; gap: 10px; align-items: center; }
+.PuzzleNote input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.45);
+  color: var(--text);
+  min-width: 220px;
+}
+.PuzzleNote input::placeholder { color: var(--muted); opacity: 0.8; }
+.PuzzleNote button {
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(106,169,255,0.25);
+  background: linear-gradient(180deg, rgba(59,130,246,0.28), rgba(37,99,235,0.28));
+  color: #f7faff;
+  cursor: pointer;
+  transition: filter 120ms ease, box-shadow 200ms ease, transform 120ms ease;
+}
+.PuzzleNote button:hover { filter: brightness(1.05) saturate(1.05); box-shadow: 0 10px 24px rgba(37,99,235,0.35); }
+.PuzzleNote button:active { transform: translateY(1px); }
+
+/* Modern dynamic touches */
+.Card {
+  background: rgba(0,0,0,0.5);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 10px 34px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.06) inset;
+  backdrop-filter: blur(10px);
+}
+
+.Hint { color: var(--muted); }
+.Error { color: var(--error); }
+
+.TopNav {
+  position: sticky;
+  top: 0;
+  backdrop-filter: blur(8px);
+}
+
+.TopNav a:hover { opacity: 0.85; }
+.PrimaryButton:hover { filter: brightness(1.05) saturate(1.05); box-shadow: 0 14px 28px rgba(37, 99, 235, 0.38), 0 0 0 1px rgba(106, 169, 255, 0.28) inset; }
+.PrimaryButton:active { transform: translateY(1px); }
+
+/* Extras */
+
+.Room h2 { margin-top: 0; text-shadow: 0 2px 16px rgba(106,169,255,0.25); }
+.Home h1 { text-shadow: 0 2px 16px rgba(106,169,255,0.25); }
+
+/* Narrative reveal */
+.NarrativeBlock { max-width: 820px; margin: 0 auto; text-align: center; }
+.NarrativeBlock p { opacity: 0.0; transform: translateY(4px); transition: opacity 500ms ease, transform 500ms ease; }
+.NarrativeBlock p.show { opacity: 1; transform: translateY(0); }
+.NarrativeBlock .glitch { display: inline-block; filter: contrast(1.2) brightness(0.9); }
+
+/* 3D KeyLock */
+.KeyLock { display: grid; gap: 12px; justify-items: center; }
+.LockBody { display: flex; gap: 16px; perspective: 600px; }
+.Tumbler { display: grid; gap: 6px; align-items: center; justify-items: center; }
+.TumblerBtn { background: rgba(255,255,255,0.06); border: 1px solid var(--border); color: var(--text); padding: 6px 8px; border-radius: 6px; cursor: pointer; }
+.Wheel { width: 44px; height: 44px; border-radius: 10px; background: rgba(0,0,0,0.45); border: 1px solid var(--border); display: grid; place-items: center; overflow: hidden; position: relative; }
+.WheelInner { width: 100%; height: 100%; transform-style: preserve-3d; transition: transform 260ms cubic-bezier(.2,.8,.2,1); position: relative; }
+.Face { position: absolute; left: 0; top: 0; right: 0; bottom: 0; display: grid; place-items: center; font-weight: 600; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,0.6); backface-visibility: hidden; font-size: 18px; }
+.Wheel::after { content: ""; position: absolute; inset: 0; border-radius: 10px; pointer-events: none; box-shadow: inset 0 6px 12px rgba(0,0,0,0.4), inset 0 -6px 12px rgba(0,0,0,0.4); }
+.LockActions { margin-top: 6px; }
+
+/* Modal */
+.ModalOverlay {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(60% 60% at 50% 30%, rgba(0,0,0,0.55), rgba(0,0,0,0.85));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+}
+.Modal {
+  max-width: 560px;
+  width: calc(100% - 32px);
+  border-radius: 16px;
+  padding: 22px 20px 18px 20px;
+  background: rgba(0,0,0,0.55);
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(0,0,0,0.55), 0 1px 0 rgba(255,255,255,0.06) inset;
+  backdrop-filter: blur(12px);
+}
+.ModalActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 12px;
+}
+.Modal h3 { margin: 0 0 12px 0; text-align: center; letter-spacing: 0.6px; }
+.Modal input[type="email"],
+.Modal input[type="text"] {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(0,0,0,0.45);
+  color: var(--text);
+  outline: none;
+  transition: box-shadow 180ms ease, border-color 180ms ease;
+}
+.Modal input:focus {
+  border-color: rgba(134,182,255,0.55);
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.25);
+}
+.Modal .PrimaryButton {
+  border-radius: 10px;
+  padding: 10px 16px;
+}
+.Modal button:not(.PrimaryButton) {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.06);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.Modal .Error { display: block; margin-top: -4px; margin-bottom: 4px; }
